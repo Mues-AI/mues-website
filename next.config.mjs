@@ -23,6 +23,7 @@ const nextConfig = {
     ];
   },
   async headers() {
+    if (process.env.NODE_ENV !== 'production') return [];
     return [
       // Next.js static files - 1 year cache with immutable
       {
@@ -201,7 +202,7 @@ const nextConfig = {
         ],
       },
       {
-        source: '/:path*.js',
+        source: '/((?!_next/).*)js',
         headers: [
           {
             key: 'Cache-Control',

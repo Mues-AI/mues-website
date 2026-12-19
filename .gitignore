@@ -60,4 +60,7 @@ src/app/showcase/ShowcaseCards.module copy 2videolu.css
 # scripts 
 /scripts/*
 
+# acquisition interest submissions
+/data/acquisition-leads.jsonl
+
 

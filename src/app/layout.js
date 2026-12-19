@@ -2,6 +2,7 @@ import { Inter, Rethink_Sans, Instrument_Serif, Urbanist } from "next/font/googl
 import "./globals.css";
 import Script from "next/script";
 import { Toaster } from 'sonner';
+import SaleNotice from './components/sale/SaleNotice';
 import localFont from 'next/font/local';
 
 const sfPro = localFont({
@@ -192,6 +193,7 @@ export default function RootLayout({ children }) {
           />
         </noscript>
         
+        <SaleNotice />
         {children}
         
         {/* Toast Notifications */}
