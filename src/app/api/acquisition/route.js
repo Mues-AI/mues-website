@@ -2,11 +2,7 @@ import { NextResponse } from "next/server";
 import { appendFile, mkdir } from "fs/promises";
 import path from "path";
 import { knownRegex } from "@/../const/knownRegex";
-import {
-  formatUsd,
-  getAskingPriceUsd,
-  parseUsdInput,
-} from "@/app/lib/salePrice";
+import { formatUsd, parseUsdInput } from "@/app/lib/salePrice";
 import {
   createAcquisitionLeadInNotion,
   isAcquisitionNotionConfigured,
@@ -71,10 +67,7 @@ export async function POST(request) {
     );
   }
 
-  const askingPriceUsd = getAskingPriceUsd();
   const entry = {
-    askingPriceUsd,
-    askingPriceLabel: formatUsd(askingPriceUsd),
     offerUsd,
     offerLabel: formatUsd(offerUsd),
     name,
@@ -109,5 +102,5 @@ export async function POST(request) {
     );
   }
 
-  return NextResponse.json({ ok: true, askingPriceUsd, offerUsd });
+  return NextResponse.json({ ok: true, offerUsd });
 }

@@ -27,8 +27,6 @@ export async function createAcquisitionLeadInNotion({
   email,
   linkedin,
   note,
-  askingPriceUsd,
-  askingPriceLabel,
   offerUsd,
   offerLabel,
   createdAt,
@@ -45,12 +43,6 @@ export async function createAcquisitionLeadInNotion({
       Email: { email },
       LinkedIn: { url: normalizeLinkedInUrl(linkedin) },
       Note: { rich_text: richTextChunks(note) },
-      "Asking price": {
-        rich_text: [
-          { type: "text", text: { content: askingPriceLabel.slice(0, RICH_TEXT_CHUNK) } },
-        ],
-      },
-      "Asking price (USD)": { number: askingPriceUsd },
       Offer: {
         rich_text: [
           {

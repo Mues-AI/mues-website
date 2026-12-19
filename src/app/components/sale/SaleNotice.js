@@ -26,7 +26,6 @@ import HeadingBadge from "../ui/HeadingBadge";
 import { Tooltip } from "../ui/Floating/Tooltip/Tooltip";
 import {
   formatUsd,
-  getAskingPriceUsd,
   parseUsdInput,
 } from "../../lib/salePrice";
 import { parseLinkedInUrl } from "../../lib/linkedinUrl";
@@ -188,9 +187,6 @@ export default function SaleNotice() {
   const [form, setForm] = useState(EMPTY_FORM);
   const [submittedOfferLabel, setSubmittedOfferLabel] = useState("");
   const [stepDirection, setStepDirection] = useState(1);
-
-  const askingPriceUsd = getAskingPriceUsd();
-  const priceLabel = formatUsd(askingPriceUsd);
 
   useEffect(() => {
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -396,7 +392,7 @@ export default function SaleNotice() {
                           We received your {submittedOfferLabel} offer.
                         </h2>
                         <p className="text-[#474645] text-[15px] leading-6 max-w-[420px]">
-                          Today&apos;s asking price is {priceLabel}. We will reply by email.
+                          We&apos;ll review your submission and follow up by email.
                         </p>
                       </div>
                       <ButtonBlack type="button" onClick={closeModal} ariaLabel="Close" width="w-fit">
