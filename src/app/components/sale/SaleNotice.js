@@ -29,6 +29,7 @@ import {
   getAskingPriceUsd,
   parseUsdInput,
 } from "../../lib/salePrice";
+import { parseLinkedInUrl } from "../../lib/linkedinUrl";
 
 const BANNER_TEXT =
   "Mues AI is for sale — product, website, domain, codebase, and the full asset package.";
@@ -266,12 +267,18 @@ export default function SaleNotice() {
       return;
     }
 
+    const linkedin = parseLinkedInUrl(form.linkedin);
+    if (!linkedin) {
+      toast.error("Please enter a valid LinkedIn profile URL.");
+      return;
+    }
+
     setSubmitting(true);
     try {
       const response = await fetch("/api/acquisition", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...form, offerUsd }),
+        body: JSON.stringify({ ...form, linkedin, offerUsd }),
       });
       const data = await response.json().catch(() => ({}));
       if (!response.ok) {
@@ -515,11 +522,11 @@ export default function SaleNotice() {
                       >
                         <Input
                           id="sale-linkedin"
-                          type="url"
+                          type="text"
                           name="linkedin"
                           value={form.linkedin}
                           onChange={updateField("linkedin")}
-                          placeholder="https://www.linkedin.com/in/..."
+                          placeholder="linkedin.com/in/..."
                           autoComplete="section-acquisition url"
                           inputMode="url"
                           autoCapitalize="none"

@@ -1,3 +1,5 @@
+import { normalizeLinkedInUrl } from "@/app/lib/linkedinUrl";
+
 const NOTION_VERSION = "2022-06-28";
 
 const RICH_TEXT_CHUNK = 2000;
@@ -18,11 +20,6 @@ function richTextChunks(text) {
     });
   }
   return chunks;
-}
-
-function normalizeLinkedInUrl(url) {
-  if (/^https?:\/\//i.test(url)) return url;
-  return `https://${url}`;
 }
 
 export async function createAcquisitionLeadInNotion({

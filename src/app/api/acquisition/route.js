@@ -11,9 +11,7 @@ import {
   createAcquisitionLeadInNotion,
   isAcquisitionNotionConfigured,
 } from "@/app/lib/notionAcquisition";
-
-const LINKEDIN_PATTERN =
-  /^(https?:\/\/)?(www\.)?linkedin\.com\/(in|company)\/[A-Za-z0-9\-._%]+\/?$/i;
+import { parseLinkedInUrl } from "@/app/lib/linkedinUrl";
 
 function clean(value, max) {
   if (typeof value !== "string") return "";
@@ -40,7 +38,8 @@ export async function POST(request) {
 
   const name = clean(body.name, 80);
   const email = clean(body.email, 120).toLowerCase();
-  const linkedin = clean(body.linkedin, 200);
+  const linkedinRaw = clean(body.linkedin, 200);
+  const linkedin = parseLinkedInUrl(linkedinRaw);
   const note = clean(body.note, 1000);
   const offerUsd =
     typeof body.offerUsd === "number" && Number.isFinite(body.offerUsd)
@@ -59,9 +58,9 @@ export async function POST(request) {
       { status: 400 }
     );
   }
-  if (!LINKEDIN_PATTERN.test(linkedin)) {
+  if (!linkedin) {
     return NextResponse.json(
-      { error: "Please enter a LinkedIn profile URL." },
+      { error: "Please enter a valid LinkedIn profile URL." },
       { status: 400 }
     );
   }
